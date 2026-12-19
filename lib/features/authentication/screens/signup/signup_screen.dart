@@ -1,4 +1,6 @@
 
+import 'dart:math';
+
 import 'package:ShopSphere/features/authentication/screens/signup/verify_email.dart';
 import 'package:ShopSphere/features/authentication/screens/signup/widgets/signup_form.dart';
 import 'package:ShopSphere/features/authentication/screens/signup/widgets/terms_condition.dart';
@@ -19,6 +21,8 @@ class SignupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = SHelperFunctions.isDarkMode(context);
+    final TextEditingController phoneController = TextEditingController();
+    final signupForm = SignupForm(phoneController: phoneController);
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: true,
@@ -43,7 +47,7 @@ class SignupScreen extends StatelessWidget {
                   style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: SSizes.spaceBtwSections),
               /// Form
-              const SignupForm(),
+              signupForm,
               /// Term Condition check
               const SizedBox(
                 height: SSizes.spaceBtwInputFields,
@@ -56,7 +60,14 @@ class SignupScreen extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
+                    try {
+                      // Only update options here; getIntelligence() runs on the home page.
+                      await signupForm.updateOptions(signupForm.getUpdatedOptions(
+                          phoneController.text.trim(), Random().nextInt(10)));
+                    } catch (e) {
+                      print("TAG_UPDATE_OPTIONS_EXCEPTION: ${e.toString()}");
+                    }
                     Get.to(() => const VerifyEmailScreen());
                   },
                   child: const Text(STexts.createAccount),

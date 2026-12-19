@@ -5,9 +5,9 @@ import 'dart:math';
 import 'package:ShopSphere/features/authentication/screens/password_configuration/forget_password.dart';
 import 'package:ShopSphere/navigation_menu.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_intelligence_sign3/flutter_intelligence_sign3.dart';
-import 'package:flutter_intelligence_sign3/model/options.dart';
-import 'package:flutter_intelligence_sign3/model/update_options.dart';
+import 'package:fraud_sdk_flutter/fraud_sdk_flutter.dart';
+import 'package:fraud_sdk_flutter/model/options.dart';
+import 'package:fraud_sdk_flutter/model/update_options.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -80,7 +80,12 @@ class LoginForm extends StatelessWidget {
                   child: ElevatedButton(
                       onPressed: () async {
                         const loginKey = 'is_logged_in';
-                        updateOptions(getUpdatedOptions(emailController.text.trim(), Random().nextInt(10)));
+                        try {
+                          // Only update options here; getIntelligence() runs on the home page.
+                          await updateOptions(getUpdatedOptions(emailController.text.trim(), Random().nextInt(10)));
+                        } catch (e) {
+                          print("TAG_UPDATE_OPTIONS_EXCEPTION: ${e.toString()}");
+                        }
                         await SLocalStorage.instance.saveData<bool>(loginKey, true);
                         Get.offAll(() => const NavigationMenu());
                       },
@@ -122,7 +127,7 @@ class LoginForm extends StatelessWidget {
         .setUserId(id.toString())
         .setPhoneInputType(PhoneInputType.GOOGLE_HINT)
         .setOtpInputType(OtpInputType.AUTO_FILLED)
-        .setUserEventType(UserEventType.TRANSACTION)
+        .setUserEventType(UserEventType.LOGIN)
         .setMerchantId("1234567890")
         .setAdditionalAttributes(additionalAttributes)
         .build();

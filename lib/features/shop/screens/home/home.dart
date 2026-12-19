@@ -11,7 +11,8 @@ import 'package:ShopSphere/utils/constants/colors.dart';
 import 'package:ShopSphere/utils/constants/image_strings.dart';
 import 'package:ShopSphere/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_intelligence_sign3/flutter_intelligence_sign3.dart';
+import 'package:fraud_sdk_flutter/fraud_sdk_flutter.dart';
+import 'package:fraud_sdk_flutter/model/rule_action_dialog_theme.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import '../../../../common/widgets/custom_shapes/containers/primary_header_container.dart';
@@ -19,12 +20,56 @@ import '../../../../common/widgets/custom_shapes/containers/search_container.dar
 import '../../../../utils/helpers/helper_functions.dart';
 import '../../../../utils/local_storage/storage_utility.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Once per home page visit, not on every rebuild.
+    getIntelligence();
+  }
+
+  /// Shows the SDK's native rule action dialog (WARNING / BLOCK) for the
+  /// response of the most recent successful getIntelligence() call.
+  Future<void> showRuleActionDialog() async {
+    try {
+      bool shown = false;
+      if (Platform.isAndroid) {
+        shown = await Sign3Intelligence.showRuleActionDialogAndroid(
+          // Style defined in android/app/src/main/res/values/styles.xml
+          themeStyleName: 'Theme.FraudSdk.RuleActionDialog',
+        );
+      } else if (Platform.isIOS) {
+        shown = await Sign3Intelligence.showRuleActionDialogIos(
+          theme: const RuleActionDialogTheme(
+            surfaceColor: Color(0xFFFFFFFF),
+            titleColor: Color(0xFF232323),
+            messageColor: Color(0xFF2C2C2C),
+            appTileColor: Color(0xFFF7F8F9),
+            restrictedColor: Color(0xFFF44336),
+            warningColor: Color(0xFF6200EE),
+            restrictedButtonTextColor: Color(0xFFFFFFFF),
+            warningButtonTextColor: Color(0xFF000000),
+          ),
+        );
+      }
+      print("TAG_RULE_ACTION_DIALOG_SHOWN: $shown");
+    } catch (e) {
+      print("TAG_RULE_ACTION_DIALOG_EXCEPTION: ${e.toString()}");
+    }
+  }
 
   Future<void> getIntelligence() async {
     try {
       var sign3IntelligenceResponse = await Sign3Intelligence.getIntelligence();
+      // Response received -> let the SDK show its rule action dialog, if any.
+      await showRuleActionDialog();
       if (Platform.isAndroid) {
         Fluttertoast.showToast(
           msg: "Request ID (Android): ${sign3IntelligenceResponse?.requestId}",
@@ -48,7 +93,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    getIntelligence();
     final isLoggedIn =
         SLocalStorage.instance.readData<bool>('is_logged_in') ?? false;
     print("isLoggedIn: $isLoggedIn");

@@ -19,4 +19,16 @@
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
     </style>
+
+    <!-- Sign3 rule action dialog (WARNING / BLOCK) colours -->
+    <style name="Theme.FraudSdk.RuleActionDialog" parent="Sign3DialogTheme">
+        <item name="sign3DialogSurfaceColor">@color/white</item>
+        <item name="sign3DialogTitleColor">@color/idTitle</item>
+        <item name="sign3DialogMessageColor">@color/idValue</item>
+        <item name="sign3DialogAppTileColor">@color/activity_bg</item>
+        <item name="sign3DialogRestrictedColor">@color/red</item>
+        <item name="sign3DialogWarningColor">@color/purple_500</item>
+        <item name="sign3DialogRestrictedButtonTextColor">@color/white</item>
+        <item name="sign3DialogWarningButtonTextColor">@color/black</item>
+    </style>
 </resources>

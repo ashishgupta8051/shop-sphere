@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colours used by Theme.FraudSdk.RuleActionDialog (Sign3 rule action dialog) -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="idTitle">#232323</color>
+    <color name="idValue">#2C2C2C</color>
+    <color name="activity_bg">#F7F8F9</color>
+    <color name="red">#F44336</color>
+    <color name="purple_500">#6200EE</color>
+</resources>

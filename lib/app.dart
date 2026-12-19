@@ -3,9 +3,7 @@ import 'package:ShopSphere/utils/local_storage/storage_utility.dart';
 import 'package:ShopSphere/utils/logging/log.dart';
 import 'package:ShopSphere/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_intelligence_sign3/flutter_intelligence_sign3.dart';
-import 'package:flutter_intelligence_sign3/model/options.dart';
-import 'package:fluttertoast/fluttertoast.dart';
+import 'package:fraud_sdk_flutter/fraud_sdk_flutter.dart';
 import 'package:get/get.dart';
 
 import 'features/authentication/screens/onboarding/onboard_screen.dart';
@@ -52,29 +50,17 @@ class App extends StatelessWidget {
 
   }
 
-  Options getOptions() {
-    Options options = OptionsBuilder()
-        .setClientId("test_tenant_flutter")
-        .setClientSecret("secret-3c23efa9-22af-47ff-bd64-42b266d4bf55")
-        .setEnvironment(Environment.PROD)
-        .build();
-    return options;
-  }
-
+  /// The SDK itself is initialised natively (MyApp.kt / AppDelegate.swift).
+  /// Here we only log its state; no session id toast is shown.
   Future<void> initSign3Sdk() async {
-    // var initAsync = await Sign3Intelligence.initAsync(getOptions());
-    // Log.i("TAG_INIT_ASYNC", initAsync.toString());
-    Log.i("TAG_INIT_ASYNC", Sign3Intelligence.isSdkInitialized().toString());
-    var stopResult = await Sign3Intelligence.stop();
-    Log.i("TAG_STOP", stopResult.toString());
-    var id = await Sign3Intelligence.getSessionId();
-    Log.i("TAG_INIT_SESSION_ID", id.toString());
-
-    Fluttertoast.showToast(
-      msg: "SessionId: $id",
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-    );
+    try {
+      final initialized = await Sign3Intelligence.isSdkInitialized();
+      Log.i("TAG_INIT_ASYNC", initialized.toString());
+      final id = await Sign3Intelligence.getSessionId();
+      Log.i("TAG_INIT_SESSION_ID", id.toString());
+    } catch (e) {
+      Log.i("TAG_INIT_ERROR", e.toString());
+    }
   }
 }
 

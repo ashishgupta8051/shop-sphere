@@ -1,54 +1,28 @@
 PODS:
   - Flutter (1.0.0)
-  - flutter_intelligence_sign3 (1.1.1):
-    - Flutter
-    - Sign3Intelligence (= 1.1.1)
   - flutter_native_splash (0.0.1):
     - Flutter
   - fluttertoast (0.0.2):
     - Flutter
-  - path_provider_foundation (0.0.1):
-    - Flutter
-    - FlutterMacOS
-  - Sign3Intelligence (1.1.1)
-  - url_launcher_ios (0.0.1):
-    - Flutter
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
-  - flutter_intelligence_sign3 (from `.symlinks/plugins/flutter_intelligence_sign3/ios`)
   - flutter_native_splash (from `.symlinks/plugins/flutter_native_splash/ios`)
   - fluttertoast (from `.symlinks/plugins/fluttertoast/ios`)
-  - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
-  - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
-
-SPEC REPOS:
-  trunk:
-    - Sign3Intelligence
 
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
-  flutter_intelligence_sign3:
-    :path: ".symlinks/plugins/flutter_intelligence_sign3/ios"
   flutter_native_splash:
     :path: ".symlinks/plugins/flutter_native_splash/ios"
   fluttertoast:
     :path: ".symlinks/plugins/fluttertoast/ios"
-  path_provider_foundation:
-    :path: ".symlinks/plugins/path_provider_foundation/darwin"
-  url_launcher_ios:
-    :path: ".symlinks/plugins/url_launcher_ios/ios"
 
 SPEC CHECKSUMS:
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
-  flutter_intelligence_sign3: 4f82dd55121d95d2cc93a1c0d07767b5a24546b8
   flutter_native_splash: edf599c81f74d093a4daf8e17bd7a018854bc778
   fluttertoast: 21eecd6935e7064cc1fcb733a4c5a428f3f24f0f
-  path_provider_foundation: 2b6b4c569c0fb62ec74538f866245ac84301af46
-  Sign3Intelligence: 8179792dc99ff5a64c192af1b9afc4b6a2a23ee7
-  url_launcher_ios: 5334b05cef931de560670eeae103fd3e431ac3fe
 
-PODFILE CHECKSUM: 819463e6a0290f5a72f145ba7cde16e8b6ef0796
+PODFILE CHECKSUM: 2e83a85e5a2dc2df05546d910e49a9c0cc5c054f
 
 COCOAPODS: 1.16.2

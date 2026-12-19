@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_intelligence_sign3/flutter_intelligence_sign3.dart';
-import 'package:flutter_intelligence_sign3/model/options.dart';
-import 'package:flutter_intelligence_sign3/model/update_options.dart';
+import 'package:fraud_sdk_flutter/fraud_sdk_flutter.dart';
+import 'package:fraud_sdk_flutter/model/options.dart';
+import 'package:fraud_sdk_flutter/model/update_options.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../../../../utils/constants/sizes.dart';
@@ -11,7 +11,10 @@ import '../../../../../utils/constants/text_strings.dart';
 class SignupForm extends StatelessWidget {
   const SignupForm({
     super.key,
+    this.phoneController,
   });
+
+  final TextEditingController? phoneController;
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +71,7 @@ class SignupForm extends StatelessWidget {
               height: SSizes.spaceBtwInputFields,
             ),
             TextFormField(
+              controller: phoneController,
               keyboardType: TextInputType.number,
               // Use a numeric keyboard
               inputFormatters: <TextInputFormatter>[
@@ -116,7 +120,7 @@ class SignupForm extends StatelessWidget {
         .setUserId(id.toString())
         .setPhoneInputType(PhoneInputType.GOOGLE_HINT)
         .setOtpInputType(OtpInputType.AUTO_FILLED)
-        .setUserEventType(UserEventType.TRANSACTION)
+        .setUserEventType(UserEventType.SIGNUP)
         .setMerchantId("1234567890")
         .setAdditionalAttributes(additionalAttributes)
         .build();
